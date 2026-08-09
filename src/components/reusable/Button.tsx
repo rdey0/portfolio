@@ -20,7 +20,7 @@ const LinkButton: React.FC<LinkButtonProps> = ({
       rel="noopener noreferrer"
     >
       <button
-        className={`outline-none ${
+        className={`outline-hidden ${
           type == "bordered" &&
           "border border-white px-2 py-1 text-white hover:bg-white hover:text-charcoal-midnight transition-all duration-300"
         } rounded-ms bg-transparent`}

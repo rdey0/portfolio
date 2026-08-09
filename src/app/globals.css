@@ -1,6 +1,107 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-off-white: #eeeeee;
+  --color-off-black: #191919;
+
+  --color-charcoal-active: #4d4d4d;
+  --color-charcoal-light: #d3d3d3;
+  --color-charcoal-medium: #9ca3af;
+  --color-charcoal-dawn: #282828;
+  --color-charcoal-dusk: #232323;
+  --color-charcoal-duskActive: #2b2b2b;
+  --color-charcoal-midnight: #191919;
+
+  --color-mint-active: #1b3f3a;
+  --color-mint-dark: #153530;
+  --color-mint-light: #5eead4;
+
+  --radius-ms: 0.25rem;
+
+  --shadow-white-glow: 0 0 10px 2px rgba(255, 255, 255, 0.15);
+  --shadow-project-graphic: 0 1px 1px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.25), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.1);
+
+  --text-hero: 36px;
+  --text-hero--line-height: 42px;
+  --text-hero--font-weight: 700;
+
+  --text-hero2: 32px;
+  --text-hero2--line-height: 38px;
+  --text-hero2--font-weight: 700;
+
+  --text-title: 20px;
+  --text-title--line-height: 24px;
+  --text-title--font-weight: 500;
+
+  --text-subheader: 16px;
+  --text-subheader--line-height: 19px;
+  --text-subheader--font-weight: 600;
+
+  --text-sm: 12px;
+  --text-sm--line-height: 15px;
+  --text-sm--font-weight: 400;
+
+  --text-base: 14px;
+  --text-base--line-height: 17px;
+  --text-base--font-weight: 400;
+
+  --text-lg: 16px;
+  --text-lg--line-height: 19px;
+  --text-lg--font-weight: 400;
+
+  --animate-expand: expand 0.3s ease-out forwards;
+  --animate-collapse: collapse 0.3s ease-out forwards;
+
+  @keyframes expand {
+    from {
+      max-height: 0px;
+    }
+    to {
+      max-height: 1000px;
+    }
+  }
+  @keyframes collapse {
+    from {
+      max-height: 1000px;
+    }
+    to {
+      max-height: 0px;
+    }
+  }
+}
+
+/* Kept as a manual utility (rather than a `--font-*` theme token) so it doesn't collide with the
+   `--font-inter` CSS variable that next/font sets directly on the body element below. */
+@utility font-inter {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Referenced directly via arbitrary `animate-[...]` utilities (see CascadingAnimation, ProfileSection, page.tsx) */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(5rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-5rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
 
 :root {
   /* --background: #ffffff;
