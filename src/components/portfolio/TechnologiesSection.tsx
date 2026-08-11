@@ -11,16 +11,16 @@ const TechCard: React.FC<Technology> = ({
   src,
 }) => {
   return (
-    <div className="flex items-center transition-all duration-300 bg-charcoal-dusk hover:bg-charcoal-duskActive border border-transparent hover:border-charcoal-active rounded-ms px-2 py-[10px] gap-2 cursor-default min-w-[180px]">
+    <div className="flex items-center transition-all duration-300 bg-card hover:bg-accent border border-transparent hover:border-ring rounded-sm px-2 py-[10px] gap-2 cursor-default min-w-[180px]">
       <div
-        className="flex items-center justify-center w-10 h-10 rounded-ms"
+        className="flex items-center justify-center w-10 h-10 rounded-sm"
         style={{ backgroundColor: bgColor }}
       >
         <img src={src} alt={name} />
       </div>
       <div>
         <div>{name}</div>
-        <div className="text-charcoal-medium text-sm">{description}</div>
+        <div className="text-muted-foreground text-sm">{description}</div>
       </div>
     </div>
   );

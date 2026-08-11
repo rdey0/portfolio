@@ -1,57 +1,81 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
-  --color-off-white: #eeeeee;
-  --color-off-black: #191919;
-
-  --color-charcoal-active: #4d4d4d;
-  --color-charcoal-light: #d3d3d3;
-  --color-charcoal-medium: #9ca3af;
-  --color-charcoal-dawn: #282828;
-  --color-charcoal-dusk: #232323;
-  --color-charcoal-duskActive: #2b2b2b;
-  --color-charcoal-midnight: #191919;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 
   --color-mint-active: #1b3f3a;
   --color-mint-dark: #153530;
   --color-mint-light: #5eead4;
 
-  --radius-ms: 0.25rem;
+  --radius: 0.625rem;
+  --radius-xs: 0.125rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
 
-  --shadow-white-glow: 0 0 10px 2px rgba(255, 255, 255, 0.15);
-  --shadow-project-graphic: 0 1px 1px rgba(0, 0, 0, 0.25),
-    0 2px 8px rgba(0, 0, 0, 0.25), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.1);
+  --shadow-white-glow: 0 0 10px 2px
+    color-mix(in srgb, var(--foreground) 15%, transparent);
+  --shadow-project-graphic:
+    0 1px 1px color-mix(in srgb, var(--foreground) 25%, transparent),
+    0 2px 8px color-mix(in srgb, var(--foreground) 25%, transparent),
+    inset 0px 0px 0px 1px color-mix(in srgb, var(--foreground) 10%, transparent);
 
-  --text-hero: 36px;
-  --text-hero--line-height: 42px;
-  --text-hero--font-weight: 700;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
 
-  --text-hero2: 32px;
-  --text-hero2--line-height: 38px;
-  --text-hero2--font-weight: 700;
-
-  --text-title: 20px;
-  --text-title--line-height: 24px;
-  --text-title--font-weight: 500;
-
-  --text-subheader: 16px;
-  --text-subheader--line-height: 19px;
-  --text-subheader--font-weight: 600;
-
-  --text-sm: 12px;
-  --text-sm--line-height: 15px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
   --text-sm--font-weight: 400;
 
   --text-base: 14px;
-  --text-base--line-height: 17px;
+  --text-base--line-height: 21px;
   --text-base--font-weight: 400;
 
   --text-lg: 16px;
-  --text-lg--line-height: 19px;
+  --text-lg--line-height: 24px;
   --text-lg--font-weight: 400;
+
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.4;
+  --text-title--font-weight: 400;
+
+  --text-subheader: 1.125rem;
+  --text-subheader--line-height: 1.5556;
+  --text-subheader--font-weight: 600;
+
+  --text-hero: 2.25rem;
+  --text-hero--line-height: 2.625rem;
+  --text-hero--font-weight: 500;
 
   --animate-expand: expand 0.3s ease-out forwards;
   --animate-collapse: collapse 0.3s ease-out forwards;
@@ -80,6 +104,14 @@
   font-family: var(--font-inter), sans-serif;
 }
 
+@utility font-newsreader {
+  font-family: var(--font-newsreader), serif;
+}
+
+@utility font-geist-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 /* Referenced directly via arbitrary `animate-[...]` utilities (see CascadingAnimation, ProfileSection, page.tsx) */
 @keyframes fadeSlideUp {
   0% {
@@ -104,16 +136,63 @@
 }
 
 :root {
-  /* --background: #ffffff;
-  --foreground: #171717; */
-  --font-inter: "Inter", sans-serif;
+  --background: #f8fafd;
+  --foreground: #0e141d;
+  --card: #fafcfe;
+  --card-foreground: #0e141d;
+  --popover: #fafcfe;
+  --popover-foreground: #0e141d;
+  --primary: #142234;
+  --primary-foreground: #f8fafd;
+  --secondary: #e7ecf2;
+  --secondary-foreground: #142234;
+  --muted: #e7ecf2;
+  --muted-foreground: #5c646f;
+  --accent: #e7ecf2;
+  --accent-foreground: #142234;
+  --destructive: #e40014;
+  --border: #dadee5;
+  --input: #dadee5;
+  --ring: #7a8798;
+  --chart-1: #0072de;
+  --chart-2: #00958f;
+  --chart-3: #007692;
+  --chart-4: #c0a320;
+  --chart-5: #dd6d45;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6568;
+  --border: #ffffff1a;
+  --input: #ffffff26;
+  --ring: #737373;
+  --chart-1: #1447e6;
+  --chart-2: #00bb7f;
+  --chart-3: #f99c00;
+  --chart-4: #ac4bff;
+  --chart-5: #ff2357;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: "Inter", sans-serif;
-  @apply text-white text-base;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: -0.1%;
+  @apply text-foreground text-base;
 }
 
 @layer utilities {
@@ -121,30 +200,30 @@ body {
     text-wrap: balance;
   }
 }
+
 @layer base {
-  /* Hide scrollbar track, show only thumb */
   * {
-    scrollbar-width: auto;
-    scrollbar-color: #2b2b2b transparent;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 20%, transparent)
+      var(--background);
   }
 
-  /* For WebKit browsers (Chrome, Safari, Edge) */
   *::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 4px;
+    height: 4px;
   }
 
   *::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--background);
   }
 
   *::-webkit-scrollbar-thumb {
-    @apply bg-charcoal-duskActive;
-    border-radius: 4px;
+    background: color-mix(in srgb, var(--foreground) 20%, transparent);
+    border-radius: 9999px;
     border: none;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    @apply bg-charcoal-duskActive;
+    background: color-mix(in srgb, var(--foreground) 35%, transparent);
   }
 }

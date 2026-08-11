@@ -10,6 +10,7 @@ import MailIcon from "../icons/MailIcon";
 import OpenFileIcon from "../icons/OpenFileIcon";
 import LinkButton from "../reusable/Button";
 import SocialLink from "../reusable/SocialLink";
+import ThemeToggle from "../reusable/ThemeToggle";
 
 const profileData = profile as Profile;
 const socialData = socials as Socials;
@@ -32,11 +33,11 @@ const ProfileSection: React.FC = () => {
         <div className="text-hero">Roy Dey</div>
         <div className="text-title">{profileData.title}</div>
         <div className="text-lg">📍 {profileData.location}</div>
-        <div className="text-charcoal-medium whitespace-pre-line">
+        <div className="text-muted-foreground whitespace-pre-line">
           {profileData.description}
         </div>
       </div>
-      <div className="flex gap-4 items-center text-charcoal-medium">
+      <div className="flex gap-4 items-center text-muted-foreground">
         <div className="mr-1">
           <LinkButton href={socialData.resume}>
             <div className="flex gap-1 items-center">
@@ -53,6 +54,7 @@ const ProfileSection: React.FC = () => {
         <SocialLink href={socialData.linkedin}>
           <LinkedinIcon />
         </SocialLink>
+        <ThemeToggle />
       </div>
     </div>
   );

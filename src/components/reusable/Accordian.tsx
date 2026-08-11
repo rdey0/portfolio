@@ -37,8 +37,8 @@ const Accordian: React.FC<AccordianProps> = ({ label, children }) => {
   return (
     <div>
       <button
-        className={`appearance-none flex items-center gap-1 hover:text-white transition-all duration-300  ${
-          isOpen ? "text-white" : "text-charcoal-medium"
+        className={`appearance-none flex items-center gap-1 hover:text-foreground transition-all duration-300  ${
+          isOpen ? "text-foreground" : "text-muted-foreground"
         }`}
         onClick={() => setIsOpen((prev) => !prev)}
       >

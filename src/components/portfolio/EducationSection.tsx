@@ -18,8 +18,8 @@ const SchoolCard: React.FC<School> = ({ name, degree, period, href }) => {
       />
       <div className="flex flex-col gap-y-1">
         <div className="text-subheader">{name}</div>
-        <div className="text-charcoal-light">{degree}</div>
-        <div className="text-sm text-charcoal-medium">{period}</div>
+        <div className="text-foreground/80">{degree}</div>
+        <div className="text-sm text-muted-foreground">{period}</div>
       </div>
     </div>
   );

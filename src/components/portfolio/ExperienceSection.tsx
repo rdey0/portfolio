@@ -54,10 +54,7 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
           title={title}
           href={href}
         />
-        <div
-          className="border-l flex-grow relative left-1/2 w-0"
-          style={{ borderColor: "#3C3C3C" }}
-        ></div>
+        <div className="border-l border-border flex-grow relative left-1/2 w-0"></div>
       </div>
       <div className={`flex flex-col gap-y-3 ${!isLast ? "mb-[50px]" : ""}`}>
         <div className="flex items-center gap-3">
@@ -71,8 +68,8 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
           </div>
           <div className="flex flex-col gap-y-1">
             <div className="text-subheader">{title}</div>
-            <div className="text-charcoal-light">{company}</div>
-            <div className="text-sm text-charcoal-medium">{period}</div>
+            <div className="text-foreground/80">{company}</div>
+            <div className="text-sm text-muted-foreground">{period}</div>
           </div>
         </div>
         <BulletedList lines={content} />

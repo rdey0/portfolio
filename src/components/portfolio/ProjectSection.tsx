@@ -25,7 +25,7 @@ const ProjectCard: React.FC<Project> = ({
         href={appHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex flex-col items-center w-full bg-charcoal-dawn rounded transition-all duration-500 p-[20px] gap-y-3"
+        className="group flex flex-col items-center w-full bg-card rounded transition-all duration-500 p-[20px] gap-y-3"
       >
         <div>
           <Image
@@ -35,7 +35,7 @@ const ProjectCard: React.FC<Project> = ({
             width={titleWidth}
           />
         </div>
-        <div className="rounded-ms overflow-hidden shadow-project-graphic transition-all duration-500">
+        <div className="rounded-sm overflow-hidden shadow-project-graphic transition-all duration-500">
           <Image
             src={graphicSrc}
             alt={graphicSrc}
@@ -47,7 +47,7 @@ const ProjectCard: React.FC<Project> = ({
         </div>
       </a>
       <div className="w-full">
-        <div className="text-charcoal-light mb-3">{description}</div>
+        <div className="text-foreground/80 mb-3">{description}</div>
         {/* Not sure I like how this looks, so leaving it out for now */}
         {/* <div className="mb-3">
           <Accordian label="How it works">
@@ -68,15 +68,15 @@ const ProjectCard: React.FC<Project> = ({
             href={githubHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-charcoal-medium flex items-center gap-1 hover:text-white transition-all duration-300"
+            className="text-muted-foreground flex items-center gap-1 underline decoration-1 decoration-foreground/20 underline-offset-3 hover:text-foreground/90 hover:decoration-foreground/50 transition-colors duration-300"
           >
             <GithubIcon size={18} /> Source
           </a>
           <a
-            href={githubHref}
+            href={appHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-charcoal-medium flex items-center gap-1 hover:text-white transition-all duration-300"
+            className="text-muted-foreground flex items-center gap-1 underline decoration-1 decoration-foreground/20 underline-offset-3 hover:text-foreground/90 hover:decoration-foreground/50 transition-colors duration-300"
           >
             <OpenIcon /> Live App
           </a>

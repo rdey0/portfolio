@@ -22,8 +22,8 @@ const LinkButton: React.FC<LinkButtonProps> = ({
       <button
         className={`outline-hidden ${
           type == "bordered" &&
-          "border border-white px-2 py-1 text-white hover:bg-white hover:text-charcoal-midnight transition-all duration-300"
-        } rounded-ms bg-transparent`}
+          "border border-primary px-2 py-1 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+        } rounded-sm bg-transparent`}
       >
         {children}
       </button>
